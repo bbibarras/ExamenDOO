@@ -1,4 +1,6 @@
-import cl.duoc.examendoo.dao.Equipo;
+package cl.duoc.examendoo.dao;
+
+import cl.duoc.examendoo.model.Equipo;
 
 import java.util.List;
 
