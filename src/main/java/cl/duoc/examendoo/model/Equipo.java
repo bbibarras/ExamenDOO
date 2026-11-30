@@ -8,7 +8,7 @@ public abstract class Equipo {
     private String marca;
     private double tarifaBaseDiaria;
     private int vecesArrendado;
-    protected Equipo(String codigo, String nombre, String marca, double tarifaBaseDiaria) {
+    public Equipo(String codigo, String nombre, String marca, double tarifaBaseDiaria) {
         setCodigo(codigo);
         setNombre(nombre);
         setMarca(marca);
