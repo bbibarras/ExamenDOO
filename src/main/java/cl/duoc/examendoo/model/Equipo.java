@@ -1,4 +1,4 @@
-package cl.duoc.ExamenDoo.model;
+package cl.duoc.examendoo.model;
 
 public abstract class Equipo {
 
