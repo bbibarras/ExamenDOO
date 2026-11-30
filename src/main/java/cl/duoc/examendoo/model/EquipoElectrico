@@ -1,4 +1,4 @@
-package cl.duoc.toolrent.model;
+package cl.duoc.examendoo.model;
 
 public class EquipoElectrico extends Equipo implements Asegurable {
 
