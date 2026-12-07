@@ -48,13 +48,17 @@
                 <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                 <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: EL-001 o CB-001"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                 <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtNombre" promptText="Ej: Taladro percutor"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <Label text="Marca" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtMarca" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtMarca" promptText="Ej: Bosch"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Tarifa base diaria" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTarifaBase" promptText="CLP" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <TextField fx:id="txtTarifaBase" promptText="Ej: 15.000 (CLP)"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
             </GridPane>
 
             <Label fx:id="lblAyudaTipo" text="Selecciona un tipo para ver sus campos específicos."/>
@@ -68,7 +72,8 @@
                         <ColumnConstraints hgrow="ALWAYS"/>
                     </columnConstraints>
                     <Label text="Potencia (W)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtPotencia" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtPotencia" promptText="100 a 15000 W"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <CheckBox fx:id="chkSeguroActivo" text="Seguro activo"
                               GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
                 </GridPane>
@@ -86,7 +91,8 @@
                     <ComboBox fx:id="cbCombustible" promptText="Seleccione" maxWidth="Infinity"
                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <Label text="Estanque (L)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtEstanque" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtEstanque" promptText="Ej: 1.5 (máx. 50 L)"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                 </GridPane>
             </VBox>
 
