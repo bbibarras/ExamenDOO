@@ -1,23 +1,16 @@
 package cl.duoc.examendoo.controller;
 
-import cl.duoc.examendoo.dao.EquipoRepository;
+import cl.duoc.examendoo.dao.EquipoDAO;
 import cl.duoc.examendoo.dao.PersistenciaException;
 import cl.duoc.examendoo.model.Equipo;
 import cl.duoc.examendoo.model.EquipoCombustion;
 import cl.duoc.examendoo.model.EquipoElectrico;
-import cl.duoc.examendoo.model.RegistroArriendo;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -26,23 +19,24 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 
 import java.util.Locale;
 
 /**
  * Controlador de la ventana principal: formulario, tabla, arriendo y área de mensajes.
- * Accede a los datos únicamente a través de EquipoRepository.
+ * Accede a los datos a través de la interfaz EquipoDAO.
  */
 public class MainController {
 
-    private final EquipoRepository repositorio;
+    private final EquipoDAO equipoDAO;
 
     /** Colección observable que respalda la tabla; el filtro y el orden se aplican encima. */
     private final ObservableList<Equipo> datos = FXCollections.observableArrayList();
     private FilteredList<Equipo> filtrados;
 
-    public MainController(EquipoRepository repositorio) {
-        this.repositorio = repositorio;
+    public MainController(EquipoDAO equipoDAO) {
+        this.equipoDAO = equipoDAO;
     }
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
@@ -60,6 +54,12 @@ public class MainController {
     @FXML private Button btnCancelar;
 
     @FXML private TextField txtBuscar;
+    @FXML private VBox seccionElectrico;
+    @FXML private VBox seccionCombustion;
+    @FXML private Label lblAyudaTipo;
+    @FXML private Label lblTotalEquipos;
+    @FXML private Label lblTotalArriendos;
+    @FXML private Label lblMasArrendado;
 
     @FXML private TableView<Equipo> tabla;
     @FXML private TableColumn<Equipo, Integer> colId;
@@ -120,14 +120,14 @@ public class MainController {
 
         try {
             if (enEdicion == null) {
-                repositorio.agregar(equipo);
+                equipoDAO.insertar(equipo);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(equipo) + " registrado correctamente.");
             } else {
                 equipo.setId(enEdicion.getId());
                 equipo.setVecesArrendado(enEdicion.getVecesArrendado());
-                repositorio.actualizar(equipo);
+                equipoDAO.actualizar(equipo);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(equipo) + " actualizado correctamente.");
@@ -179,50 +179,12 @@ public class MainController {
             return;
         }
         try {
-            repositorio.eliminar(seleccionado.getId());
+            equipoDAO.eliminar(seleccionado.getId());
             if (enEdicion != null && enEdicion.getId() == seleccionado.getId()) {
                 limpiarFormulario();
             }
             cargarTabla();
             mostrarExito(describir(seleccionado) + " eliminado correctamente.");
-        } catch (PersistenciaException e) {
-            mostrarError(e.getMessage());
-        }
-    }
-
-    /** Abre la vista secundaria de arriendo, le entrega el equipo y recibe el arriendo confirmado. */
-    @FXML
-    private void onArrendar() {
-        Equipo seleccionado = tabla.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            mostrarError("Selecciona un equipo de la tabla para arrendar.");
-            return;
-        }
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/toolrent/view/arriendo-view.fxml"));
-            Parent raiz = loader.load();
-            ArriendoController secundario = loader.getController();
-            secundario.setEquipo(seleccionado);
-
-            Stage ventana = new Stage();
-            ventana.setTitle("Arrendar equipo");
-            ventana.initModality(Modality.APPLICATION_MODAL);
-            ventana.initOwner(tabla.getScene().getWindow());
-            ventana.setScene(new Scene(raiz));
-            ventana.showAndWait();
-
-            RegistroArriendo registro = secundario.getResultado();
-            if (registro == null) {
-                mostrarInfo("Arriendo cancelado.");
-                return;
-            }
-            repositorio.registrarArriendo(registro);
-            cargarTabla();
-            mostrarExito("Arriendo registrado: " + describir(seleccionado) + ", " + registro.getDiasArriendo()
-                    + " días, cliente " + registro.getRutCliente() + ". Total: "
-                    + formatearPesos(registro.calcularTotal(RegistroArriendo.DESCUENTO_POR_DEFECTO)) + ".");
-        } catch (IOException e) {
-            mostrarError("No se pudo abrir la vista de arriendo: " + e.getMessage());
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
@@ -242,15 +204,32 @@ public class MainController {
                 || equipo.getTipo().toLowerCase(LOCALE_CL).contains(buscado);
     }
 
-    /** Recarga el repositorio desde la base de datos y actualiza la colección observable de la tabla. */
+    /** Lee los equipos desde la base de datos y actualiza la colección observable de la tabla. */
     private void cargarTabla() {
         try {
-            repositorio.cargar();
-            datos.setAll(repositorio.obtenerTodos());
+            datos.setAll(equipoDAO.obtenerTodos());
+            actualizarResumen();
         } catch (PersistenciaException e) {
             datos.clear();
+            actualizarResumen();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
+    }
+
+    /** Actualiza las tarjetas de resumen: total de equipos, arriendos y el más arrendado. */
+    private void actualizarResumen() {
+        int arriendos = 0;
+        Equipo masArrendado = null;
+        for (Equipo equipo : datos) {
+            arriendos += equipo.getVecesArrendado();
+            if (equipo.getVecesArrendado() > 0
+                    && (masArrendado == null || equipo.getVecesArrendado() > masArrendado.getVecesArrendado())) {
+                masArrendado = equipo;
+            }
+        }
+        lblTotalEquipos.setText(String.valueOf(datos.size()));
+        lblTotalArriendos.setText(String.valueOf(arriendos));
+        lblMasArrendado.setText(masArrendado == null ? "—" : masArrendado.getNombre());
     }
 
     private Equipo crearDesdeFormulario() {
@@ -294,6 +273,13 @@ public class MainController {
         chkSeguroActivo.setDisable(!electrico);
         cbCombustible.setDisable(!combustion);
         txtEstanque.setDisable(!combustion);
+        // Solo se muestra la sección que corresponde al tipo elegido.
+        seccionElectrico.setVisible(electrico);
+        seccionElectrico.setManaged(electrico);
+        seccionCombustion.setVisible(combustion);
+        seccionCombustion.setManaged(combustion);
+        lblAyudaTipo.setVisible(!electrico && !combustion);
+        lblAyudaTipo.setManaged(!electrico && !combustion);
     }
 
     private void limpiarFormulario() {
@@ -340,3 +326,4 @@ public class MainController {
         lblMensaje.setText(mensaje);
     }
 }
+
