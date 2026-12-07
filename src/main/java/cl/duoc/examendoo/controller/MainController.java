@@ -259,12 +259,27 @@ public class MainController {
     }
 
     private double leerDecimal(String texto, String mensajeError) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+        String limpio = texto.trim();
+        // Si tiene punto y NO tiene coma, y el punto va seguido de 3 dígitos (ej: 15.000), se trata como separador de miles
+        if (limpio.matches("\\d{1,3}(\\.\\d{3})+")) {
+            limpio = limpio.replace(".", "");
+        } else {
+            limpio = limpio.replace(',', '.');
+        }
         try {
-            return Double.parseDouble(texto.trim().replace(',', '.'));
+            double valor = Double.parseDouble(limpio);
+            if (Double.isNaN(valor) || Double.isInfinite(valor)) {
+                throw new IllegalArgumentException(mensajeError);
+            }
+            return valor;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(mensajeError);
         }
     }
+
 
     private void actualizarCamposPorTipo() {
         boolean electrico = EquipoElectrico.TIPO.equals(cbTipo.getValue());

@@ -1,28 +1,28 @@
 package cl.duoc.examendoo;
 
 import cl.duoc.examendoo.controller.MainController;
-import cl.duoc.examendoo.dao.ArriendoDAOMySQL;
 import cl.duoc.examendoo.dao.EquipoDAOMySQL;
-import cl.duoc.examendoo.dao.EquipoRepository;
+import cl.duoc.examendoo.dao.EquipoDAO;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+
 /**
  * Carga la ventana principal definida en main-view.fxml.
- * Aquí se ensamblan las piezas (DAO concreto -> Repository -> controlador).
+ * Aquí se ensamblan las piezas (DAO concreto -> controlador).
  */
 public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        EquipoRepository repositorio = new EquipoRepository(new EquipoDAOMySQL(), new ArriendoDAOMySQL());
+        EquipoDAO equipoDAO = new EquipoDAOMySQL();
 
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("view/main-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("/cl/duoc/examendoo/view/main-view.fxml"));
         loader.setControllerFactory(clase -> {
             if (clase == MainController.class) {
-                return new MainController(repositorio);
+                return new MainController(equipoDAO);
             }
             try {
                 return clase.getDeclaredConstructor().newInstance();
