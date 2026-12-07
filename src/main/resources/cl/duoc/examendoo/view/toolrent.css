@@ -1,0 +1,80 @@
+/* ToolRent - tema verde azulado */
+.root {
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-font-size: 13px;
+    -fx-background-color: #eef5f4;
+    -fx-text-fill: #1f2a33;
+}
+
+.titulo-app {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b6e63;
+}
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b6e63;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #cfe0dd;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 4 8 4 8;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #0b7a6e;
+}
+.text-field:disabled, .combo-box:disabled {
+    -fx-background-color: #e2eceb;
+    -fx-opacity: 0.85;
+}
+.combo-box { -fx-padding: 0; }
+
+.separator .line {
+    -fx-border-color: #cfe0dd;
+    -fx-border-width: 1 0 0 0;
+}
+
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #cfe0dd;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+.button:disabled { -fx-opacity: 0.55; }
+.boton-principal {
+    -fx-background-color: #0b7a6e;
+    -fx-border-color: #0b7a6e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.boton-principal:hover { -fx-background-color: #09655b; }
+.boton-peligro {
+    -fx-background-color: #e5484d;
+    -fx-border-color: #e5484d;
+    -fx-text-fill: white;
+}
+.boton-peligro:hover { -fx-background-color: #cc3a3f; }
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #cfe0dd;
+    -fx-border-radius: 8;
+}
+.table-view .column-header-background { -fx-background-color: #0b7a6e; -fx-background-radius: 8 8 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #0b7a6e;
+    -fx-border-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell:selected { -fx-background-color: #b7e0db; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #1f2a33; }
