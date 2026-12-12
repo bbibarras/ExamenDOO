@@ -4,7 +4,7 @@ import cl.duoc.examendoo.conexion.ConexionBD;
 import cl.duoc.examendoo.model.Equipo;
 import cl.duoc.examendoo.model.EquipoCombustion;
 import cl.duoc.examendoo.model.EquipoElectrico;
-
+import cl.duoc.examendoo.model.RegistroArriendo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -160,6 +160,29 @@ public class EquipoDAOMySQL implements EquipoDAO {
             throw new PersistenciaException("No se puede eliminar el equipo: tiene arriendos registrados.", e);
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible eliminar el equipo: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void registrarArriendo(RegistroArriendo arriendo) throws PersistenciaException {
+        // OJO: nombres de columnas de la tabla arriendo (rut_cliente, dias_arriendo) supuestos;
+        // ajústalos si en tu script SQL se llaman distinto.
+        String sql = "INSERT INTO arriendo (id_equipo, rut_cliente, dias_arriendo) VALUES (?, ?, ?)";
+        try (Connection cn = ConexionBD.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, arriendo.getEquipo().getId());
+            ps.setString(2, arriendo.getRutCliente());
+            ps.setInt(3, arriendo.getDiasArriendo());
+            if (ps.executeUpdate() != 1) {
+                throw new PersistenciaException("No se registró el arriendo.");
+            }
+            try (ResultSet claves = ps.getGeneratedKeys()) {
+                if (claves.next()) {
+                    arriendo.setId(claves.getInt(1));
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible registrar el arriendo: " + e.getMessage(), e);
         }
     }
 
