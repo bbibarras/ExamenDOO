@@ -1,6 +1,7 @@
 package cl.duoc.examendoo.dao;
 
 import cl.duoc.examendoo.model.Equipo;
+import cl.duoc.examendoo.model.RegistroArriendo;
 
 import java.util.List;
 
@@ -21,4 +22,7 @@ public interface EquipoDAO {
 
     /** Elimina el equipo con el id indicado. */
     void eliminar(int id) throws PersistenciaException;
+
+    /** Guarda un arriendo del equipo indicado; el id lo genera la base de datos. */
+    void registrarArriendo(RegistroArriendo arriendo) throws PersistenciaException;
 }
