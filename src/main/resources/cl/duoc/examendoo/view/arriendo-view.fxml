@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Vista 4 (secundaria): arriendo de un equipo. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.examendoo.controller.ArriendoController"
+      spacing="8" prefWidth="440" stylesheets="@toolrent.css">
+
+    <padding>
+        <Insets top="16" right="20" bottom="16" left="20"/>
+    </padding>
+
+    <Label text="Arrendar equipo" styleClass="titulo-app"/>
+    <Label fx:id="lblEquipo" styleClass="subtitulo" wrapText="true"/>
+    <Label fx:id="lblTarifa"/>
+
+    <Separator/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" prefWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="RUT del cliente" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="Ej: 12.345.678-5"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Días de arriendo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDias" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label fx:id="lblReglaDescuento" wrapText="true"/>
+
+    <Label fx:id="lblError" wrapText="true" maxWidth="Infinity" styleClass="mensaje-error"/>
+
+    <Separator/>
+    <HBox spacing="8">
+        <Button fx:id="btnConfirmar" text="Confirmar arriendo" styleClass="boton-principal" defaultButton="true"
+                onAction="#onConfirmar"/>
+        <Button fx:id="btnCancelar" text="Cancelar" cancelButton="true" onAction="#onCancelar"/>
+    </HBox>
+</VBox>

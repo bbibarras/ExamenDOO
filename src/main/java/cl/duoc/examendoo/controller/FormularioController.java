@@ -152,8 +152,20 @@ public class FormularioController {
             throw new IllegalArgumentException("Selecciona el tipo de equipo.");
         }
         String codigo = txtCodigo.getText();
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío.");
+        }
         String nombre = txtNombre.getText();
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
+        }
         String marca = txtMarca.getText();
+        if (marca == null || marca.isBlank()) {
+            throw new IllegalArgumentException("La marca no puede estar vacía.");
+        }
+        if (txtTarifaBase.getText() == null || txtTarifaBase.getText().isBlank()) {
+            throw new IllegalArgumentException("La tarifa base no puede estar vacía.");
+        }
         double tarifa = leerDecimal(txtTarifaBase.getText(), "Tarifa base: debe ser un número (ej: 15000).");
 
         if (EquipoElectrico.TIPO.equals(tipo)) {

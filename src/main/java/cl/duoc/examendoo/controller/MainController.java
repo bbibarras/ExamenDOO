@@ -214,7 +214,8 @@ public class MainController {
             RegistroArriendo registrado = arriendo.getResultado();   // datos de vuelta
             if (registrado != null) {
                 refrescarTabla();
-                mostrarExito("Arriendo registrado: " + describir(equipo) + ", "
+                String folio = registrado.getId() > 0 ? " #" + registrado.getId() : "";
+                mostrarExito("Arriendo " + folio + "registrado: "  + describir(equipo) + ", "
                         + registrado.getDiasArriendo() + " día(s), cliente " + registrado.getRutCliente()
                         + ". Total: " + pesos(registrado.calcularTotal(RegistroArriendo.DESCUENTO_POR_DEFECTO))
                         + (registrado.getDiasArriendo() >= RegistroArriendo.DIAS_PARA_DESCUENTO

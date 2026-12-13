@@ -59,6 +59,17 @@ public class ArriendoController {
 
     @FXML
     private void onConfirmar() {
+        String rut = txtRut.getText();
+        if (rut == null || rut.isBlank()) {
+            lblError.setText("El RUT del cliente no puede estar vacío.");
+            return;
+        }
+
+        String textoDias = txtDias.getText();
+        if (textoDias == null || textoDias.isBlank()) {
+            lblError.setText("Los días de arriendo no pueden estar vacíos.");
+            return;
+        }
         int dias;
         try {
             dias = Integer.parseInt(txtDias.getText().trim());

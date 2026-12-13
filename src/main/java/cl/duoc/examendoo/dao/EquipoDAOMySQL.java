@@ -186,7 +186,6 @@ public class EquipoDAOMySQL implements EquipoDAO {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
 
     private int idTipo(Equipo equipo) throws PersistenciaException {
         if (equipo instanceof EquipoElectrico) {
